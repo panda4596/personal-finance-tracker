@@ -16,7 +16,7 @@
   const COPY = {
     en: {
       badge: "Android App",
-      title: "Android app is available — download now",
+      title: "ANDROID APP IS AVAILABLE — DOWNLOAD NOW",
       sub: (ver, sizeText) =>
         `Latest release ${ver}${sizeText ? ` · ${sizeText}` : ""} for Android. Fast ledger access on mobile.`,
       cta: "Download APK",
