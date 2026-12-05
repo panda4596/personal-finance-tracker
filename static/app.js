@@ -4,10 +4,6 @@
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ------------------------------------------------------------------------
-  // Country, Currency & Complete Translation Dictionaries
-  // Base stored figures in backend are in INR (₹)
-  // ------------------------------------------------------------------------
   const COUNTRIES = [
     { code: "IN", name: "India", flag: "🇮🇳", currency: "INR", symbol: "₹", locale: "en-IN", rateFromINR: 1 },
     { code: "US", name: "United States", flag: "🇺🇸", currency: "USD", symbol: "$", locale: "en-US", rateFromINR: 0.0119 },
@@ -417,25 +413,22 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
 
+  function normalizeType(rawType) {
+    const val = String(rawType || "").trim().toLowerCase();
+    if (val === "income") return "Income";
+    if (val === "expense") return "Expense";
+    return String(rawType || "").trim();
+  }
+
+  function isIncomeType(rawType) {
+    return normalizeType(rawType).toLowerCase() === "income";
+  }
+
   function detectInitialCountry() {
     const savedCountry = localStorage.getItem("panda_country");
     if (savedCountry && COUNTRIES.some((c) => c.code === savedCountry)) {
       return savedCountry;
     }
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (tz.includes("Kolkata") || tz.includes("Calcutta")) return "IN";
-      if (tz.includes("Dhaka")) return "BD";
-      if (tz.includes("London")) return "GB";
-      if (tz.includes("Berlin") || tz.includes("Paris") || tz.includes("Europe/")) return "DE";
-      if (tz.includes("America/")) return "US";
-    } catch {
-      // Fallback below
-    }
-    const lang = (navigator.language || "").toUpperCase();
-    if (lang.includes("BN")) return "BD";
-    if (lang.includes("GB")) return "GB";
-    if (lang.includes("US")) return "US";
     return "IN";
   }
 
@@ -453,9 +446,6 @@ document.addEventListener("DOMContentLoaded", () => {
     (COUNTRIES.find((c) => c.code === initialCountry)?.currency || "INR");
   const initialLang = detectInitialLanguage(initialCountry);
 
-  // ------------------------------------------------------------------------
-  // Application State
-  // ------------------------------------------------------------------------
   const state = {
     supabase: null,
     user: null,
@@ -497,13 +487,8 @@ document.addEventListener("DOMContentLoaded", () => {
     pendingDeleteTx: null,
   };
 
-  // ------------------------------------------------------------------------
-  // DOM Cache
-  // ------------------------------------------------------------------------
   const el = {
     toastStack: document.getElementById("toastStack"),
-
-    // Auth & Locale
     authView: document.getElementById("authView"),
     showcasePreviewAmount: document.getElementById("showcasePreviewAmount"),
     authLangSelect: document.getElementById("authLangSelect"),
@@ -523,7 +508,6 @@ document.addEventListener("DOMContentLoaded", () => {
     sendResetBtn: document.getElementById("sendResetBtn"),
     cancelResetBtn: document.getElementById("cancelResetBtn"),
 
-    // Shell
     dashboardView: document.getElementById("dashboardView"),
     sidebar: document.getElementById("sidebar"),
     sidebarBackdrop: document.getElementById("sidebarBackdrop"),
@@ -542,7 +526,6 @@ document.addEventListener("DOMContentLoaded", () => {
     themeLabel: document.getElementById("themeLabel"),
     logoutBtn: document.getElementById("logoutBtn"),
 
-    // Greeting & PC Quick Strip
     greetingBanner: document.getElementById("greetingBanner"),
     greetingBadge: document.getElementById("greetingBadge"),
     greetingHeadline: document.getElementById("greetingHeadline"),
@@ -554,20 +537,17 @@ document.addEventListener("DOMContentLoaded", () => {
     goalProgressPill: document.getElementById("goalProgressPill"),
     goalProgressText: document.getElementById("goalProgressText"),
 
-    // Topbar
     pageTitle: document.getElementById("pageTitle"),
     pageSubtitle: document.getElementById("pageSubtitle"),
     globalSearchInput: document.getElementById("globalSearchInput"),
     openDrawerBtn: document.getElementById("openDrawerBtn"),
 
-    // Views
     views: {
       overview: document.getElementById("view-overview"),
       transactions: document.getElementById("view-transactions"),
       analytics: document.getElementById("view-analytics"),
     },
 
-    // Overview KPIs & Recent
     kpiBalance: document.getElementById("kpiBalance"),
     kpiBalanceMeta: document.getElementById("kpiBalanceMeta"),
     kpiIncome: document.getElementById("kpiIncome"),
@@ -577,7 +557,6 @@ document.addEventListener("DOMContentLoaded", () => {
     recentTxContainer: document.getElementById("recentTxContainer"),
     viewAllTxBtn: document.getElementById("viewAllTxBtn"),
 
-    // Transactions View
     typeFilterPills: document.getElementById("typeFilterPills"),
     txSearchInput: document.getElementById("txSearchInput"),
     filterCategory: document.getElementById("filterCategory"),
@@ -591,11 +570,9 @@ document.addEventListener("DOMContentLoaded", () => {
     txFilteredOut: document.getElementById("txFilteredOut"),
     txFilteredNet: document.getElementById("txFilteredNet"),
 
-    // Analytics View
     monthlyTableBody: document.getElementById("monthlyTableBody"),
     categoryBreakdownList: document.getElementById("categoryBreakdownList"),
 
-    // Footer & Legal Modal
     backToTopLink: document.getElementById("backToTopLink"),
     legalModal: document.getElementById("legalModal"),
     legalModalTitle: document.getElementById("legalModalTitle"),
@@ -603,7 +580,6 @@ document.addEventListener("DOMContentLoaded", () => {
     closeLegalModalBtn: document.getElementById("closeLegalModalBtn"),
     okLegalModalBtn: document.getElementById("okLegalModalBtn"),
 
-    // Account Modal
     accountModal: document.getElementById("accountModal"),
     closeAccountModalBtn: document.getElementById("closeAccountModalBtn"),
     cancelAccountBtn: document.getElementById("cancelAccountBtn"),
@@ -624,7 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
     addExtraFieldBtn: document.getElementById("addExtraFieldBtn"),
     saveAccountBtn: document.getElementById("saveAccountBtn"),
 
-    // Slide-over Drawer
     drawerBackdrop: document.getElementById("drawerBackdrop"),
     txDrawer: document.getElementById("txDrawer"),
     closeDrawerBtn: document.getElementById("closeDrawerBtn"),
@@ -641,16 +616,12 @@ document.addEventListener("DOMContentLoaded", () => {
     txDesc: document.getElementById("txDesc"),
     txSubmitBtn: document.getElementById("txSubmitBtn"),
 
-    // Delete Modal
     deleteModal: document.getElementById("deleteModal"),
     deleteModalDesc: document.getElementById("deleteModalDesc"),
     cancelDeleteBtn: document.getElementById("cancelDeleteBtn"),
     confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
   };
 
-  // ------------------------------------------------------------------------
-  // Currency & Language Helpers
-  // ------------------------------------------------------------------------
   function t(key) {
     const dict = I18N[state.lang] || I18N.en;
     return dict[key] !== undefined ? dict[key] : I18N.en[key];
@@ -662,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function translateTxType(txType) {
-    return txType === "Income" ? t("typeIncome") : t("typeExpense");
+    return isIncomeType(txType) ? t("typeIncome") : t("typeExpense");
   }
 
   function getCurrencyMeta() {
@@ -838,9 +809,6 @@ document.addEventListener("DOMContentLoaded", () => {
     applyLanguage();
   }
 
-  // ------------------------------------------------------------------------
-  // Toast & Animated Counter
-  // ------------------------------------------------------------------------
   function toast(message, type = "success") {
     const node = document.createElement("div");
     node.className = `toast ${type}`;
@@ -920,9 +888,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#039;");
   }
 
-  // ------------------------------------------------------------------------
-  // Profile & Personal Details Persistence (Supabase metadata + localStorage)
-  // ------------------------------------------------------------------------
   function profileStorageKey(userId) {
     return `panda_finance_profile_${userId}`;
   }
@@ -1004,9 +969,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.greetingBanner.classList.remove("hidden");
   }
 
-  // ------------------------------------------------------------------------
-  // Theme Persistence
-  // ------------------------------------------------------------------------
   function initTheme() {
     const saved = localStorage.getItem("ledger_theme") || "dark";
     applyTheme(saved);
@@ -1023,9 +985,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ------------------------------------------------------------------------
-  // Safe SignOut & Authenticated API Wrapper
-  // ------------------------------------------------------------------------
   async function safeLocalSignOut() {
     try {
       await state.supabase?.auth.signOut({ scope: "local" });
@@ -1063,9 +1022,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return res.json();
   }
 
-  // ------------------------------------------------------------------------
-  // Initialization
-  // ------------------------------------------------------------------------
   async function boot() {
     initTheme();
     populateCountrySelectors();
@@ -1130,9 +1086,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.authView.classList.remove("hidden");
   }
 
-  // ------------------------------------------------------------------------
-  // Legal Info Modal
-  // ------------------------------------------------------------------------
   const LEGAL_CONTENT = {
     privacy: {
       title: "Privacy Policy",
@@ -1170,9 +1123,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.legalModal.classList.add("hidden");
   }
 
-  // ------------------------------------------------------------------------
-  // Account & Personal Details Modal
-  // ------------------------------------------------------------------------
   function renderDraftExtraFields() {
     if (!state.draftExtraFields.length) {
       el.customFieldsList.innerHTML = "";
@@ -1226,9 +1176,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.accountModal.classList.add("hidden");
   }
 
-  // ------------------------------------------------------------------------
-  // Data Fetching & Converted Rendering
-  // ------------------------------------------------------------------------
   async function refreshAllData() {
     renderSkeletons();
     try {
@@ -1242,7 +1189,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (balanceRes?.success) state.balance = balanceRes;
       if (catRes?.success) state.categories = catRes;
       if (monthlyRes?.success) state.monthly = monthlyRes.monthly_summary || [];
-      if (txRes?.success) state.transactions = txRes.transactions || [];
+      if (txRes?.success) {
+        state.transactions = (txRes.transactions || []).map((tx) => ({
+          ...tx,
+          type: normalizeType(tx.type),
+        }));
+      }
 
       renderOverview();
       renderTransactionsView();
@@ -1267,7 +1219,10 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const res = await fetchTransactionsFromServer();
       if (res?.success) {
-        state.transactions = res.transactions || [];
+        state.transactions = (res.transactions || []).map((tx) => ({
+          ...tx,
+          type: normalizeType(tx.type),
+        }));
         renderTransactionsView();
       }
     } catch (err) {
@@ -1312,7 +1267,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  // 1. Overview View
   function renderOverview() {
     const { total_income = 0, total_expense = 0, balance = 0 } = state.balance;
 
@@ -1347,7 +1301,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     el.recentTxContainer.innerHTML = recent
       .map((tx) => {
-        const isInc = tx.type === "Income";
+        const isInc = isIncomeType(tx.type);
         const kind = isInc ? "income" : "expense";
         const sign = isInc ? "+" : "-";
         const catLabel = translateCategory(tx.category);
@@ -1378,7 +1332,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // 2. Transactions Ledger View
   function getClientFilteredTransactions() {
     const search = state.filters.search.trim().toLowerCase();
     const cat = state.filters.category;
@@ -1401,7 +1354,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let outflowINR = 0;
     list.forEach((tx) => {
       const amt = Number(tx.amount) || 0;
-      if (tx.type === "Income") inflowINR += amt;
+      if (isIncomeType(tx.type)) inflowINR += amt;
       else outflowINR += amt;
     });
 
@@ -1420,7 +1373,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     el.transactionsTableBody.innerHTML = list
       .map((tx) => {
-        const isInc = tx.type === "Income";
+        const isInc = isIncomeType(tx.type);
         const kind = isInc ? "income" : "expense";
         const sign = isInc ? "+" : "-";
         const color = window.FinanceCharts.getCategoryColor(tx.category);
@@ -1455,7 +1408,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // 3. Analytics View
   function renderAnalyticsView() {
     if (!state.monthly.length) {
       el.monthlyTableBody.innerHTML = `
@@ -1536,9 +1488,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // ------------------------------------------------------------------------
-  // Navigation & Drawer Controls
-  // ------------------------------------------------------------------------
   function switchView(viewName) {
     if (!el.views[viewName]) return;
     state.activeView = viewName;
@@ -1643,9 +1592,6 @@ document.addEventListener("DOMContentLoaded", () => {
     el.deleteModal.classList.add("hidden");
   }
 
-  // ------------------------------------------------------------------------
-  // CSV Export (Exports in active currency)
-  // ------------------------------------------------------------------------
   function exportCurrentCSV() {
     const rows = getClientFilteredTransactions();
     if (!rows.length) {
@@ -1660,7 +1606,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ...rows.map((r) =>
         [
           csvEscape(r.date),
-          csvEscape(r.type),
+          csvEscape(normalizeType(r.type)),
           csvEscape(r.category),
           csvEscape(r.description || ""),
           fromINR(r.amount || 0).toFixed(2),
@@ -1680,9 +1626,6 @@ document.addEventListener("DOMContentLoaded", () => {
     toast(`Exported ${rows.length} rows (${state.currency}) to CSV.`, "success");
   }
 
-  // ------------------------------------------------------------------------
-  // Event Binding
-  // ------------------------------------------------------------------------
   function bindUIEvents() {
     el.authLangSelect?.addEventListener("change", (e) => setLanguage(e.target.value));
     el.authCountrySelect?.addEventListener("change", (e) => setCountryAndCurrency(e.target.value));

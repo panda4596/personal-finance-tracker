@@ -23,7 +23,7 @@ EXPENSE_CATEGORIES = [
     "Transport",
     "Shopping",
     "Entertainment",
-    "Other"
+    "Other",
 ]
 
 INCOME_CATEGORIES = [
@@ -32,11 +32,11 @@ INCOME_CATEGORIES = [
     "Investment",
     "Business",
     "Gift",
-    "Other"
+    "Other",
 ]
 
 # Base Supabase client for auth token verification
-supabase_base: Client = None
+supabase_base: Client | None = None
 if SUPABASE_URL and SUPABASE_KEY and SUPABASE_URL.startswith("http"):
     try:
         supabase_base = create_client(SUPABASE_URL, SUPABASE_KEY)
@@ -44,11 +44,20 @@ if SUPABASE_URL and SUPABASE_KEY and SUPABASE_URL.startswith("http"):
         print(f"Warning: Failed to initialize Supabase client: {e}")
 
 
+def normalize_tx_type(raw_type: str | None) -> str:
+    """Normalizes transaction type strings like 'income'/'INCOME' to 'Income'."""
+    val = (raw_type or "").strip().lower()
+    if val == "income":
+        return "Income"
+    if val == "expense":
+        return "Expense"
+    return (raw_type or "").strip().capitalize()
+
+
 def get_user_supabase_client(token: str) -> Client:
     """
     Creates a scoped Supabase client with the user's JWT access token.
-    This ensures that all PostgreSQL queries enforce Row Level Security (RLS)
-    so PostgreSQL knows which user is executing the query (auth.uid()).
+    Enforces PostgreSQL Row Level Security (RLS) for auth.uid().
     """
     opts = ClientOptions(headers={"Authorization": f"Bearer {token}"})
     return create_client(SUPABASE_URL, SUPABASE_KEY, options=opts)
@@ -57,39 +66,37 @@ def get_user_supabase_client(token: str) -> Client:
 def require_auth(f):
     """
     Authentication Decorator:
-    Extracts the Bearer JWT token from the HTTP Authorization header,
-    verifies it with Supabase Auth, and passes the authenticated `user`
-    and `user_client` to the route function.
+    Verifies Bearer JWT token with Supabase Auth and passes authenticated
+    `user` and scoped `user_client` to the route handler.
     """
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if not supabase_base:
             return jsonify({
                 "success": False,
-                "message": "Supabase credentials are not configured. Please check your .env file."
+                "message": "Supabase credentials are not configured. Please check your .env file.",
             }), 500
 
         auth_header = request.headers.get("Authorization", "")
         if not auth_header.startswith("Bearer "):
             return jsonify({
                 "success": False,
-                "message": "Authorization token is missing. Please log in."
+                "message": "Authorization token is missing. Please log in.",
             }), 401
 
-        token = auth_header.split(" ")[1].strip()
+        token = auth_header.split(" ", 1)[1].strip()
         if not token:
             return jsonify({
                 "success": False,
-                "message": "Empty authorization token. Please log in again."
+                "message": "Empty authorization token. Please log in again.",
             }), 401
 
         try:
-            # Verify the token cryptographically with Supabase Auth
             user_response = supabase_base.auth.get_user(token)
             if not user_response or not user_response.user:
                 return jsonify({
                     "success": False,
-                    "message": "Invalid or expired session. Please log in again."
+                    "message": "Invalid or expired session. Please log in again.",
                 }), 401
 
             user = user_response.user
@@ -99,7 +106,7 @@ def require_auth(f):
         except Exception as e:
             return jsonify({
                 "success": False,
-                "message": f"Authentication verification failed: {str(e)}"
+                "message": f"Authentication verification failed: {str(e)}",
             }), 401
 
     return decorated_function
@@ -122,51 +129,41 @@ def serve_static(filename):
 
 @app.route("/api/config", methods=["GET"])
 def get_config():
-    """
-    Provides public Supabase configuration and category lists to the frontend.
-    NOTE: Only the public SUPABASE_URL and publishable anon key are shared.
-    Never expose the service-role key here.
-    """
+    """Provides public Supabase configuration and category lists to the frontend."""
     return jsonify({
         "supabase_url": SUPABASE_URL,
         "supabase_anon_key": SUPABASE_KEY,
         "expense_categories": EXPENSE_CATEGORIES,
-        "income_categories": INCOME_CATEGORIES
+        "income_categories": INCOME_CATEGORIES,
     })
 
 
 # -----------------------------------------------------------------------------
 # Feature 1: Add Income
-# Original Logic Preserved:
-#   Validates float(amount) > 0 and records transaction for the current user.
 # -----------------------------------------------------------------------------
 @app.route("/api/income", methods=["POST"])
 @require_auth
 def add_income(user, user_client):
     data = request.get_json(silent=True) or {}
     raw_amount = data.get("amount")
-    category = data.get("category", "Other")
+    category = (data.get("category") or "Other").strip()
     description = (data.get("description") or "").strip()
     date_str = (data.get("date") or "").strip()
 
-    # 1. Number Validation (Original logic)
     try:
         income = float(raw_amount)
     except (ValueError, TypeError):
         return jsonify({"success": False, "message": "Please enter numbers only"}), 400
 
-    # 2. Positive Amount Validation (Original logic)
     if income <= 0:
         return jsonify({
             "success": False,
-            "message": "Wrong amount\nPlease enter correct amount"
+            "message": "Wrong amount\nPlease enter correct amount",
         }), 400
 
-    # 3. Category Validation
     if category not in INCOME_CATEGORIES:
         category = "Other"
 
-    # 4. Date Validation (Defaults to today)
     if date_str:
         try:
             datetime.strptime(date_str, "%Y-%m-%d")
@@ -175,7 +172,6 @@ def add_income(user, user_client):
     else:
         date_str = datetime.utcnow().strftime("%Y-%m-%d")
 
-    # 5. Insert Record into Supabase PostgreSQL
     try:
         payload = {
             "user_id": str(user.id),
@@ -183,54 +179,48 @@ def add_income(user, user_client):
             "amount": income,
             "category": category,
             "description": description,
-            "date": date_str
+            "date": date_str,
         }
         res = user_client.table("transactions").insert(payload).execute()
         return jsonify({
             "success": True,
             "message": f"Income of ₹{income:g} recorded successfully!",
-            "record": res.data[0] if res.data else payload
+            "record": res.data[0] if res.data else payload,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Database error recording income: {str(e)}"
+            "message": f"Database error recording income: {str(e)}",
         }), 500
 
 
 # -----------------------------------------------------------------------------
 # Feature 2: Add Expense
-# Original Logic Preserved:
-#   Validates float(amount) > 0, validates category, and records transaction.
 # -----------------------------------------------------------------------------
 @app.route("/api/expense", methods=["POST"])
 @require_auth
 def add_expense(user, user_client):
     data = request.get_json(silent=True) or {}
     raw_amount = data.get("amount")
-    category = data.get("category")
+    category = (data.get("category") or "").strip()
     description = (data.get("description") or "").strip()
     date_str = (data.get("date") or "").strip()
 
-    # 1. Number Validation (Original logic)
     try:
         expense = float(raw_amount)
     except (ValueError, TypeError):
         return jsonify({"success": False, "message": "Please enter numbers only"}), 400
 
-    # 2. Positive Amount Validation (Original logic)
     if expense <= 0:
         return jsonify({
             "success": False,
-            "message": "Wrong amount\nPlease enter correct amount"
+            "message": "Wrong amount\nPlease enter correct amount",
         }), 400
 
-    # 3. Category Validation (Original logic)
     if category not in EXPENSE_CATEGORIES:
         return jsonify({"success": False, "message": "Invalid Category"}), 400
 
-    # 4. Date Validation (Defaults to today)
     if date_str:
         try:
             datetime.strptime(date_str, "%Y-%m-%d")
@@ -239,7 +229,6 @@ def add_expense(user, user_client):
     else:
         date_str = datetime.utcnow().strftime("%Y-%m-%d")
 
-    # 5. Insert Record into Supabase PostgreSQL
     try:
         payload = {
             "user_id": str(user.id),
@@ -247,38 +236,42 @@ def add_expense(user, user_client):
             "amount": expense,
             "category": category,
             "description": description,
-            "date": date_str
+            "date": date_str,
         }
         res = user_client.table("transactions").insert(payload).execute()
         return jsonify({
             "success": True,
             "message": f"Expense of ₹{expense:g} recorded successfully!",
-            "record": res.data[0] if res.data else payload
+            "record": res.data[0] if res.data else payload,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Database error recording expense: {str(e)}"
+            "message": f"Database error recording expense: {str(e)}",
         }), 500
 
 
 # -----------------------------------------------------------------------------
-# Feature 3: View Transactions (with Filtering)
+# Feature 3: View Transactions (with Filtering & Type Normalization)
 # -----------------------------------------------------------------------------
 @app.route("/api/transactions", methods=["GET"])
 @require_auth
 def get_transactions(user, user_client):
-    tx_type = request.args.get("type", "all").strip().capitalize()
+    raw_type_param = request.args.get("type", "all").strip().lower()
     date_from = request.args.get("date_from", "").strip()
     date_to = request.args.get("date_to", "").strip()
 
     try:
-        # Build query for the current authenticated user
-        query = user_client.table("transactions").select("*").eq("user_id", user.id)
+        query = (
+            user_client.table("transactions")
+            .select("*")
+            .eq("user_id", str(user.id))
+        )
 
-        if tx_type in ("Income", "Expense"):
-            query = query.eq("type", tx_type)
+        if raw_type_param in ("income", "expense"):
+            target_type = normalize_tx_type(raw_type_param)
+            query = query.ilike("type", target_type)
 
         if date_from:
             query = query.gte("date", date_from)
@@ -286,22 +279,27 @@ def get_transactions(user, user_client):
         if date_to:
             query = query.lte("date", date_to)
 
-        # Order by date descending, then created_at descending
         query = query.order("date", desc=True).order("created_at", desc=True)
 
         res = query.execute()
-        records = res.data or []
+        records = []
+        for row in (res.data or []):
+            if str(row.get("user_id")) != str(user.id):
+                continue
+            item = dict(row)
+            item["type"] = normalize_tx_type(item.get("type"))
+            records.append(item)
 
         return jsonify({
             "success": True,
             "total_count": len(records),
-            "transactions": records
+            "transactions": records,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Failed to retrieve transactions: {str(e)}"
+            "message": f"Failed to retrieve transactions: {str(e)}",
         }), 500
 
 
@@ -312,46 +310,52 @@ def get_transactions(user, user_client):
 @require_auth
 def delete_transaction(user, user_client, tx_id):
     try:
-        # Ensure deletion only applies to records owned by the authenticated user
-        res = (
+        (
             user_client.table("transactions")
             .delete()
             .eq("id", tx_id)
-            .eq("user_id", user.id)
+            .eq("user_id", str(user.id))
             .execute()
         )
 
         return jsonify({
             "success": True,
-            "message": "Transaction deleted successfully"
+            "message": "Transaction deleted successfully",
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Failed to delete transaction: {str(e)}"
+            "message": f"Failed to delete transaction: {str(e)}",
         }), 500
 
 
 # -----------------------------------------------------------------------------
-# Feature 5: View Balance (Preserves your Python calculation logic)
+# Feature 5: View Balance (Strict User Isolation + Normalized Type)
 # -----------------------------------------------------------------------------
 @app.route("/api/balance", methods=["GET"])
 @require_auth
 def get_balance(user, user_client):
     try:
-        res = user_client.table("transactions").select("type, amount").eq("user_id", user.id).execute()
+        res = (
+            user_client.table("transactions")
+            .select("user_id, type, amount")
+            .eq("user_id", str(user.id))
+            .execute()
+        )
         records = res.data or []
 
-        # Original calculation logic preserved in Python:
         total_income = 0.0
         total_expense = 0.0
 
         for row in records:
-            amount = float(row.get("amount", 0.0))
-            if row.get("type") == "Income":
+            if str(row.get("user_id")) != str(user.id):
+                continue
+            amount = float(row.get("amount", 0.0) or 0.0)
+            tx_type = normalize_tx_type(row.get("type"))
+            if tx_type == "Income":
                 total_income += amount
-            elif row.get("type") == "Expense":
+            elif tx_type == "Expense":
                 total_expense += amount
 
         balance = total_income - total_expense
@@ -360,18 +364,18 @@ def get_balance(user, user_client):
             "success": True,
             "total_income": total_income,
             "total_expense": total_expense,
-            "balance": balance
+            "balance": balance,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate balance: {str(e)}"
+            "message": f"Failed to calculate balance: {str(e)}",
         }), 500
 
 
 # -----------------------------------------------------------------------------
-# Feature 6: Category Summary (Preserves your Python grouping logic)
+# Feature 6: Category Summary (Strict User Isolation + Normalized Type)
 # -----------------------------------------------------------------------------
 @app.route("/api/categories", methods=["GET"])
 @require_auth
@@ -379,42 +383,42 @@ def get_category_summary(user, user_client):
     try:
         res = (
             user_client.table("transactions")
-            .select("amount, category")
-            .eq("user_id", user.id)
-            .eq("type", "Expense")
+            .select("user_id, type, amount, category")
+            .eq("user_id", str(user.id))
             .execute()
         )
         records = res.data or []
 
-        # Original aggregation logic preserved in Python:
         category_totals = {cat: 0.0 for cat in EXPENSE_CATEGORIES}
         has_expenses = False
 
         for row in records:
-            amount = float(row.get("amount", 0.0))
-            cat = row.get("category", "Other")
-            if cat in category_totals:
-                category_totals[cat] += amount
-            else:
-                category_totals[cat] = amount
-            has_expenses = True
+            if str(row.get("user_id")) != str(user.id):
+                continue
+            if normalize_tx_type(row.get("type")) != "Expense":
+                continue
+            amount = float(row.get("amount", 0.0) or 0.0)
+            cat = row.get("category") or "Other"
+            category_totals[cat] = category_totals.get(cat, 0.0) + amount
+            if amount > 0:
+                has_expenses = True
 
         return jsonify({
             "success": True,
             "has_expenses": has_expenses,
             "categories": EXPENSE_CATEGORIES,
-            "totals": category_totals
+            "totals": category_totals,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate category summary: {str(e)}"
+            "message": f"Failed to calculate category summary: {str(e)}",
         }), 500
 
 
 # -----------------------------------------------------------------------------
-# Feature 7: Monthly Summary (New Python calculation)
+# Feature 7: Monthly Summary (Strict User Isolation + Normalized Type)
 # -----------------------------------------------------------------------------
 @app.route("/api/summary/monthly", methods=["GET"])
 @require_auth
@@ -422,28 +426,29 @@ def get_monthly_summary(user, user_client):
     try:
         res = (
             user_client.table("transactions")
-            .select("type, amount, date")
-            .eq("user_id", user.id)
+            .select("user_id, type, amount, date")
+            .eq("user_id", str(user.id))
             .order("date", desc=True)
             .execute()
         )
         records = res.data or []
 
-        # Group by month (YYYY-MM) in Python
         monthly_data = {}
 
         for row in records:
-            date_val = str(row.get("date", ""))
+            if str(row.get("user_id")) != str(user.id):
+                continue
+            date_val = str(row.get("date", "") or "")
             month_key = date_val[:7] if len(date_val) >= 7 else "Unknown"
-            amount = float(row.get("amount", 0.0))
-            tx_type = row.get("type")
+            amount = float(row.get("amount", 0.0) or 0.0)
+            tx_type = normalize_tx_type(row.get("type"))
 
             if month_key not in monthly_data:
                 monthly_data[month_key] = {
                     "month": month_key,
                     "income": 0.0,
                     "expense": 0.0,
-                    "savings": 0.0
+                    "savings": 0.0,
                 }
 
             if tx_type == "Income":
@@ -458,13 +463,13 @@ def get_monthly_summary(user, user_client):
 
         return jsonify({
             "success": True,
-            "monthly_summary": sorted_months
+            "monthly_summary": sorted_months,
         }), 200
 
     except Exception as e:
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate monthly summary: {str(e)}"
+            "message": f"Failed to calculate monthly summary: {str(e)}",
         }), 500
 
 
