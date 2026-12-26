@@ -9,6 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("panda_theme") || localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -129,10 +139,14 @@
           Protected with Supabase Auth &amp; PostgreSQL Row Level Security.
         </p>
 
-        <footer class="site-footer auth-footer-inline">
-          <span>Panda Financial Tracker</span>
+        <footer class="site-footer auth-footer-inline" style="flex-wrap: wrap;">
+          <a href="/" class="portfolio-footer__brand-link">Home</a>
           <span class="sep">&middot;</span>
-          <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-footer__brand-link">Saptak Sardar (panda4596)</a>
+          <a href="/static/privacy-policy.html" class="portfolio-footer__brand-link">Privacy</a>
+          <span class="sep">&middot;</span>
+          <a href="/static/terms.html" class="portfolio-footer__brand-link">Terms</a>
+          <span class="sep">&middot;</span>
+          <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-footer__brand-link">panda4596</a>
         </footer>
       </div>
     </div>
@@ -162,6 +176,13 @@
 
       <nav class="sidebar-nav" aria-label="Primary">
         <span class="nav-section-label" id="navSectionLabel" data-i18n="workspaceLabel">Workspace</span>
+        <a href="/" class="nav-item" style="text-decoration: none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </a>
         <button type="button" class="nav-item active" data-view="overview">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect width="7" height="9" x="3" y="3" rx="1"/>
@@ -560,6 +581,8 @@
 
             <div class="portfolio-footer__bottom">
               <nav class="portfolio-footer__links" aria-label="Legal policies">
+                <a href="/" class="portfolio-footer__link">Home</a>
+                <span class="portfolio-footer__divider" aria-hidden="true">|</span>
                 <a
                   href="https://saptak-dev.vercel.app/"
                   target="_blank"
@@ -569,11 +592,11 @@
                   Portfolio
                 </a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <button type="button" class="portfolio-footer__link" data-legal-modal="privacy">Privacy Policy</button>
+                <a href="/static/privacy-policy.html" class="portfolio-footer__link">Privacy Policy</a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <button type="button" class="portfolio-footer__link" data-legal-modal="terms">Terms &amp; Conditions</button>
+                <a href="/static/terms.html" class="portfolio-footer__link">Terms &amp; Conditions</a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <button type="button" class="portfolio-footer__link" data-legal-modal="copyright">Copyright Policy</button>
+                <a href="/static/copyright.html" class="portfolio-footer__link">Copyright Policy</a>
               </nav>
 
               <a href="#top" class="portfolio-footer__top" id="backToTopLink">

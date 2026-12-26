@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory
 from dotenv import load_dotenv
@@ -16,7 +16,6 @@ app = Flask(__name__, static_folder="static")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 
-# Standard Categories (Preserves your original 6 expense categories)
 EXPENSE_CATEGORIES = [
     "Food",
     "Education",
@@ -35,7 +34,6 @@ INCOME_CATEGORIES = [
     "Other",
 ]
 
-# Base Supabase client for auth token verification
 supabase_base: Client | None = None
 if SUPABASE_URL and SUPABASE_KEY and SUPABASE_URL.startswith("http"):
     try:
@@ -117,8 +115,39 @@ def require_auth(f):
 # -----------------------------------------------------------------------------
 @app.route("/")
 def index():
-    """Serves the single-page frontend application."""
+    """Main landing page (Web App, Windows, Android, Legal links)."""
+    return send_from_directory("static", "landing.html")
+
+
+@app.route("/app")
+def web_app():
+    """Protected Web App (Auth + Dashboard)."""
     return send_from_directory("static", "index.html")
+
+
+@app.route("/landing")
+@app.route("/home")
+def landing_page():
+    """Serves the public landing page."""
+    return send_from_directory("static", "landing.html")
+
+
+@app.route("/privacy-policy")
+def privacy_policy_page():
+    """Serves the public privacy policy page."""
+    return send_from_directory("static", "privacy-policy.html")
+
+
+@app.route("/terms")
+def terms_page():
+    """Serves the public terms page."""
+    return send_from_directory("static", "terms.html")
+
+
+@app.route("/copyright")
+def copyright_page():
+    """Serves the public copyright page."""
+    return send_from_directory("static", "copyright.html")
 
 
 @app.route("/static/<path:filename>")
@@ -170,7 +199,7 @@ def add_income(user, user_client):
         except ValueError:
             return jsonify({"success": False, "message": "Invalid date format. Use YYYY-MM-DD"}), 400
     else:
-        date_str = datetime.utcnow().strftime("%Y-%m-%d")
+        date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     try:
         payload = {
@@ -227,7 +256,7 @@ def add_expense(user, user_client):
         except ValueError:
             return jsonify({"success": False, "message": "Invalid date format. Use YYYY-MM-DD"}), 400
     else:
-        date_str = datetime.utcnow().strftime("%Y-%m-%d")
+        date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     try:
         payload = {
@@ -310,13 +339,18 @@ def get_transactions(user, user_client):
 @require_auth
 def delete_transaction(user, user_client, tx_id):
     try:
-        (
+        res = (
             user_client.table("transactions")
             .delete()
             .eq("id", tx_id)
             .eq("user_id", str(user.id))
             .execute()
         )
+        if not res.data:
+            return jsonify({
+                "success": False,
+                "message": "Transaction not found or already deleted",
+            }), 404
 
         return jsonify({
             "success": True,
@@ -398,7 +432,9 @@ def get_category_summary(user, user_client):
             if normalize_tx_type(row.get("type")) != "Expense":
                 continue
             amount = float(row.get("amount", 0.0) or 0.0)
-            cat = row.get("category") or "Other"
+            cat = (row.get("category") or "Other").strip()
+            if cat not in category_totals:
+                cat = "Other"
             category_totals[cat] = category_totals.get(cat, 0.0) + amount
             if amount > 0:
                 has_expenses = True

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms & Conditions — Panda Financial Tracker</title>
+  <link rel="icon" type="image/png" href="/static/panda-finance-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #0b0f14;
+  --surface: #121821;
+  --surface-2: #18202c;
+  --border: #243041;
+  --text: #e8eef5;
+  --muted: #9aa7b8;
+  --accent: #3ecf8e;
+  --accent-dim: rgba(62, 207, 142, 0.14);
+  --danger: #f87171;
+  --max-w: 880px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 15, 20, 0.85);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+.nav a { color: var(--muted); }
+.nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+.container {
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  flex: 1;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(62, 207, 142, 0.28);
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.card p, .card li {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.card p + p, .card ul { margin-top: 10px; }
+.card ul { padding-left: 20px; }
+.card li + li { margin-top: 6px; }
+.hero {
+  text-align: center;
+  padding: 28px 0 36px;
+}
+.hero p {
+  max-width: 600px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.dl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dl-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+.dl-card p { color: var(--muted); font-size: 0.9rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.btn:hover { opacity: 0.92; text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  color: #08120d;
+}
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/static/landing.html" class="brand">
+        <img src="/static/panda-finance-logo.png" alt="Panda Financial Tracker logo">
+        <span>Panda Financial Tracker</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/static/landing.html">Home</a>
+        <a href="/">Web App</a>
+        <a href="/static/privacy-policy.html">Privacy</a>
+        <a href="/static/terms.html" class="active">Terms</a>
+        <a href="/static/copyright.html">Copyright</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<span class="badge">Legal Documentation</span>
+<h1>Terms &amp; Conditions</h1>
+<p class="meta">Effective Date: December 26, 2026 &middot; Publisher: Panda Labs (Saptak Sardar / panda4596)</p>
+
+<div class="card">
+  <h2>1. Acceptance of Terms</h2>
+  <p>By accessing or using Panda Financial Tracker (Web, Windows desktop, or Android application), you agree to be bound by these Terms &amp; Conditions. If you do not agree, please discontinue use of the application.</p>
+</div>
+
+<div class="card">
+  <h2>2. Purpose &amp; Financial Disclaimer</h2>
+  <p>Panda Financial Tracker is a personal bookkeeping and budgeting tool provided for informational and organizational purposes only. It does not provide certified financial, tax, accounting, or legal advice.</p>
+</div>
+
+<div class="card">
+  <h2>3. Account Responsibility</h2>
+  <ul>
+    <li>You are responsible for maintaining the confidentiality of your login credentials.</li>
+    <li>You agree not to misuse, attempt unauthorized access to, or disrupt the application or Supabase backend services.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>4. Data Accuracy &amp; Availability</h2>
+  <p>All financial entries are manually submitted by you. While we strive to keep the service reliable across platforms, the application is provided <strong>&ldquo;as is&rdquo;</strong> without warranties of uninterrupted availability. You are encouraged to periodically export backups of your ledger as CSV.</p>
+</div>
+
+<div class="card">
+  <h2>5. Updates &amp; Contact</h2>
+  <p>These terms may be updated as new features or platforms are released. Questions can be sent to <a href="mailto:saptaksardar43@gmail.com">saptaksardar43@gmail.com</a> or via <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">saptak-dev.vercel.app/contacts</a>.</p>
+</div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer">Saptak Sardar (panda4596)</a>. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="/static/privacy-policy.html">Privacy Policy</a>
+        <a href="/static/terms.html">Terms &amp; Conditions</a>
+        <a href="/static/copyright.html">Copyright Policy</a>
+        <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
