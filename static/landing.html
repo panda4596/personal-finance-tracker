@@ -21,7 +21,7 @@
   --danger: #f87171;
   --max-w: 880px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -214,44 +214,42 @@ h1 {
   </header>
 
   <main class="container">
-    
-<section class="hero">
-  <span class="badge">Panda Labs &middot; Personal Finance Suite</span>
-  <h1>Clear numbers across Web, Windows, and Android.</h1>
-  <p>Track income, daily expenses, categories, and monthly savings in one private workspace backed by Supabase Auth and PostgreSQL Row Level Security.</p>
-</section>
+    <section class="hero">
+      <span class="badge">Panda Labs &middot; Personal Finance Suite</span>
+      <h1>Clear numbers across Web, Windows, and Android.</h1>
+      <p>Track income, daily expenses, categories, and monthly savings in one private workspace backed by Supabase Auth and PostgreSQL Row Level Security.</p>
+    </section>
 
-<section class="grid" aria-label="Platforms">
-  <article class="dl-card">
-    <div>
-      <h3>Web Application</h3>
-      <p>Open your personal ledger directly in any browser with real-time charts, multi-currency display, and CSV export.</p>
-    </div>
-    <a href="/" class="btn btn-primary">Launch Web App &rarr;</a>
-  </article>
+    <section class="grid" aria-label="Platforms">
+      <article class="dl-card">
+        <div>
+          <h3>Web Application</h3>
+          <p>Open your personal ledger directly in any browser with real-time charts, multi-currency display, and CSV export.</p>
+        </div>
+        <a href="/" class="btn btn-primary">Launch Web App &rarr;</a>
+      </article>
 
-  <article class="dl-card">
-    <div>
-      <h3>Windows Desktop (.msi)</h3>
-      <p>Native desktop experience for Windows with offline-friendly tracking, CSV export to Downloads, and cloud sync (v1.0.5).</p>
-    </div>
-    <a href="https://github.com/panda4596/personal-finance-windows/releases/download/v1.0.5/Panda.Financial.Tracker-1.0.5.msi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Windows</a>
-  </article>
+      <article class="dl-card">
+        <div>
+          <h3>Windows Desktop (.msi)</h3>
+          <p>Native desktop experience for Windows with offline-friendly tracking, CSV export to Downloads, and cloud sync (v1.0.5).</p>
+        </div>
+        <a href="https://github.com/panda4596/personal-finance-windows/releases/download/v1.0.5/Panda.Financial.Tracker-1.0.5.msi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Windows</a>
+      </article>
 
-  <article class="dl-card">
-    <div>
-      <h3>Android App (.apk)</h3>
-      <p>Log transactions on the go with native Material 3 UI, dark/light themes, categories, and cloud synchronization (v3.0.8+).</p>
-    </div>
-    <a href="https://github.com/panda4596/personal-finance-tracker/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Android</a>
-  </article>
-</section>
+      <article class="dl-card">
+        <div>
+          <h3>Android App (.apk)</h3>
+          <p>Log transactions on the go with native Material 3 UI, dark/light themes, categories, and cloud synchronization (v3.0.8+).</p>
+        </div>
+        <a href="https://github.com/panda4596/personal-finance-tracker/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Android</a>
+      </article>
+    </section>
 
-<section class="card" style="margin-top: 28px;">
-  <h2>Built for Privacy &amp; Control</h2>
-  <p>Your financial records are isolated to your authenticated account using PostgreSQL Row Level Security (RLS). You can export your transactions as CSV at any time or permanently delete your account and associated records directly from the app.</p>
-</section>
-
+    <section class="card" style="margin-top: 28px;">
+      <h2>Built for Privacy &amp; Control</h2>
+      <p>Your financial records are isolated to your authenticated account using PostgreSQL Row Level Security (RLS). You can export your transactions as CSV at any time or permanently delete your account and associated records directly from the app.</p>
+    </section>
   </main>
 
   <footer class="footer">
