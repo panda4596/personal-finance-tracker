@@ -1,14 +1,16 @@
 import os
 from datetime import datetime, timezone
 from functools import wraps
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, make_response, redirect, request, send_from_directory
 from dotenv import load_dotenv
 from supabase import create_client, Client, ClientOptions
+from werkzeug.exceptions import HTTPException
 
 # Load environment variables from .env file (if present)
 load_dotenv()
 
-app = Flask(__name__, static_folder="static")
+app = Flask(__name__, static_folder="static", static_url_path="/static")
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0 if os.environ.get("FLASK_DEBUG") == "1" else 3600
 
 # -----------------------------------------------------------------------------
 # Configuration & Supabase Initialization
@@ -102,58 +104,68 @@ def require_auth(f):
             return f(user=user, user_client=user_client, *args, **kwargs)
 
         except Exception as e:
+            print(f"Auth verification error: {e}")
             return jsonify({
                 "success": False,
-                "message": f"Authentication verification failed: {str(e)}",
+                "message": "Authentication verification failed. Please log in again.",
             }), 401
 
     return decorated_function
+
+
+def _send_html(filename: str, status_code: int = 200):
+    response = make_response(send_from_directory("static", filename), status_code)
+    response.headers["Content-Type"] = "text/html; charset=utf-8"
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return response
 
 
 # -----------------------------------------------------------------------------
 # Static & Public Routes
 # -----------------------------------------------------------------------------
 @app.route("/")
+@app.route("/landing")
+@app.route("/home")
 def index():
     """Main landing page (Web App, Windows, Android, Legal links)."""
-    return send_from_directory("static", "landing.html")
+    return _send_html("landing.html")
+
+
+@app.route("/static/landing.html")
+def legacy_landing_redirect():
+    """Redirects direct /static/landing.html hits to canonical / route."""
+    return redirect("/", code=302)
 
 
 @app.route("/app")
+@app.route("/app/")
 def web_app():
     """Protected Web App (Auth + Dashboard)."""
-    return send_from_directory("static", "index.html")
-
-
-@app.route("/landing")
-@app.route("/home")
-def landing_page():
-    """Serves the public landing page."""
-    return send_from_directory("static", "landing.html")
+    return _send_html("index.html")
 
 
 @app.route("/privacy-policy")
 def privacy_policy_page():
     """Serves the public privacy policy page."""
-    return send_from_directory("static", "privacy-policy.html")
+    return _send_html("privacy-policy.html")
 
 
 @app.route("/terms")
 def terms_page():
     """Serves the public terms page."""
-    return send_from_directory("static", "terms.html")
+    return _send_html("terms.html")
 
 
 @app.route("/copyright")
 def copyright_page():
     """Serves the public copyright page."""
-    return send_from_directory("static", "copyright.html")
+    return _send_html("copyright.html")
 
 
-@app.route("/static/<path:filename>")
-def serve_static(filename):
-    """Serves CSS, JavaScript, and other static assets."""
-    return send_from_directory("static", filename)
+@app.route("/health", methods=["GET"])
+def health_check():
+    """Lightweight health probe for hosting & uptime monitors."""
+    return jsonify({"status": "ok"}), 200
 
 
 @app.route("/api/config", methods=["GET"])
@@ -218,9 +230,10 @@ def add_income(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error recording income: {e}")
         return jsonify({
             "success": False,
-            "message": f"Database error recording income: {str(e)}",
+            "message": "Database error recording income.",
         }), 500
 
 
@@ -275,9 +288,10 @@ def add_expense(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error recording expense: {e}")
         return jsonify({
             "success": False,
-            "message": f"Database error recording expense: {str(e)}",
+            "message": "Database error recording expense.",
         }), 500
 
 
@@ -326,9 +340,10 @@ def get_transactions(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error retrieving transactions: {e}")
         return jsonify({
             "success": False,
-            "message": f"Failed to retrieve transactions: {str(e)}",
+            "message": "Failed to retrieve transactions.",
         }), 500
 
 
@@ -358,9 +373,10 @@ def delete_transaction(user, user_client, tx_id):
         }), 200
 
     except Exception as e:
+        print(f"DB error deleting transaction: {e}")
         return jsonify({
             "success": False,
-            "message": f"Failed to delete transaction: {str(e)}",
+            "message": "Failed to delete transaction.",
         }), 500
 
 
@@ -402,9 +418,10 @@ def get_balance(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error calculating balance: {e}")
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate balance: {str(e)}",
+            "message": "Failed to calculate balance.",
         }), 500
 
 
@@ -447,9 +464,10 @@ def get_category_summary(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error calculating category summary: {e}")
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate category summary: {str(e)}",
+            "message": "Failed to calculate category summary.",
         }), 500
 
 
@@ -503,10 +521,44 @@ def get_monthly_summary(user, user_client):
         }), 200
 
     except Exception as e:
+        print(f"DB error calculating monthly summary: {e}")
         return jsonify({
             "success": False,
-            "message": f"Failed to calculate monthly summary: {str(e)}",
+            "message": "Failed to calculate monthly summary.",
         }), 500
+
+
+# -----------------------------------------------------------------------------
+# Error Handlers
+# -----------------------------------------------------------------------------
+@app.errorhandler(404)
+def handle_not_found(error):
+    if request.path.startswith("/api/"):
+        return jsonify({
+            "success": False,
+            "message": "Endpoint not found.",
+        }), 404
+
+    not_found_path = os.path.join(app.static_folder, "404.html")
+    if os.path.isfile(not_found_path):
+        response = make_response(send_from_directory("static", "404.html"), 404)
+        response.headers["Content-Type"] = "text/html; charset=utf-8"
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        return response
+
+    return jsonify({"success": False, "message": "404 — Page Not Found"}), 404
+
+
+@app.errorhandler(HTTPException)
+def handle_http_exception(error):
+    if request.path.startswith("/api/"):
+        return jsonify({
+            "success": False,
+            "message": error.description or error.name,
+        }), error.code or 500
+    if error.code == 404:
+        return handle_not_found(error)
+    return error
 
 
 if __name__ == "__main__":

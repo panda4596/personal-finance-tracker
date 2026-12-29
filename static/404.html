@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>404 — Page Not Found | Panda Financial Tracker</title>
+  <link rel="icon" type="image/png" href="/static/panda-finance-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/static/monster.png" as="image">
+  <link rel="stylesheet" href="/static/404.css?v=3">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("panda_theme") || localStorage.getItem("panda_landing_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="/" class="brand">
+      <img src="/static/panda-finance-logo.png" alt="Panda Financial Tracker logo" class="brand-logo">
+      <span>Panda Financial Tracker</span>
+    </a>
+    <div class="top-actions">
+      <a href="/app" class="login-btn">Web App</a>
+      <a href="/" class="login-btn">Home</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="bg-404" id="parallax-404">
+      <span>4</span>
+      <span class="zero-space">0</span>
+      <span>4</span>
+
+      <div class="mascot-wrapper" id="mascot">
+        <img
+          src="/static/monster.png"
+          alt="Lost Blue Monster"
+          class="mascot-img"
+          onerror="this.style.display='none'"
+        >
+        <div class="eyes-container">
+          <div class="eye"><div class="pupil"></div></div>
+          <div class="eye"><div class="pupil"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1>Oops, I think we’re lost</h1>
+      <p>Let’s get you back somewhere familiar...</p>
+      <div class="cta-group">
+        <a href="/" class="home-btn" id="back-btn">
+          <span class="arrow">&larr;</span> Back to home
+        </a>
+        <a href="/app" class="secondary-btn">Open Web App</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/404.js?v=3" defer></script>
+</body>
+</html>

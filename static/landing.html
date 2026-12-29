@@ -1,267 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home — Panda Financial Tracker</title>
-  <link rel="icon" type="image/png" href="/static/panda-finance-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg: #0b0f14;
-  --surface: #121821;
-  --surface-2: #18202c;
-  --border: #243041;
-  --text: #e8eef5;
-  --muted: #9aa7b8;
-  --accent: #3ecf8e;
-  --accent-dim: rgba(62, 207, 142, 0.14);
-  --danger: #f87171;
-  --max-w: 880px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.header {
-  border-bottom: 1px solid var(--border);
-  background: rgba(11, 15, 20, 0.85);
-  backdrop-filter: blur(10px);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-.header-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 1rem;
-}
-.brand img {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  object-fit: cover;
-}
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 0.9rem;
-}
-.nav a { color: var(--muted); }
-.nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
-.container {
-  max-width: var(--max-w);
-  width: 100%;
-  margin: 0 auto;
-  padding: 40px 20px 64px;
-  flex: 1;
-}
-.badge {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 1px solid rgba(62, 207, 142, 0.28);
-  margin-bottom: 14px;
-}
-h1 {
-  font-size: clamp(1.75rem, 4vw, 2.35rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-.meta {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-bottom: 28px;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-  margin-bottom: 18px;
-}
-.card h2 {
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-  color: var(--text);
-}
-.card p, .card li {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.card p + p, .card ul { margin-top: 10px; }
-.card ul { padding-left: 20px; }
-.card li + li { margin-top: 6px; }
-.hero {
-  text-align: center;
-  padding: 28px 0 36px;
-}
-.hero p {
-  max-width: 600px;
-  margin: 12px auto 0;
-  color: var(--muted);
-  font-size: 1.02rem;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-}
-.dl-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-.dl-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
-.dl-card p { color: var(--muted); font-size: 0.9rem; }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 9px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-.btn:hover { opacity: 0.92; text-decoration: none; }
-.btn-primary {
-  background: var(--accent);
-  color: #08120d;
-}
-.btn-secondary {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border);
-}
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 20px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.footer-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.footer-links a { color: var(--muted); }
-.footer-links a:hover { color: var(--text); }
-</style>
+  <link rel="icon" type="image/png" href="/static/panda-finance-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/landing.css?v=2" />
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="/static/landing.html" class="brand">
-        <img src="/static/panda-finance-logo.png" alt="Panda Financial Tracker logo">
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">
+          <img src="/static/panda-finance-logo.png" alt="Panda Financial Tracker logo" />
+        </span>
         <span>Panda Financial Tracker</span>
       </a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/static/landing.html" class="active">Home</a>
-        <a href="/">Web App</a>
-        <a href="/static/privacy-policy.html">Privacy</a>
-        <a href="/static/terms.html">Terms</a>
-        <a href="/static/copyright.html">Copyright</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" class="active">Home</a>
+        <a href="/app">Web App</a>
+        <a href="#features">Features</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms">Terms</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <span id="themeLabel">Light</span>
+        </button>
+        <a href="/app" class="btn btn-dark btn-sm">Get started</a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- HERO -->
     <section class="hero">
-      <span class="badge">Panda Labs &middot; Personal Finance Suite</span>
-      <h1>Clear numbers across Web, Windows, and Android.</h1>
-      <p>Track income, daily expenses, categories, and monthly savings in one private workspace backed by Supabase Auth and PostgreSQL Row Level Security.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="pill-tag">Panda Labs &middot; Personal Finance Suite</span>
+          <h1>Clear numbers across <span class="grad-text">Web, Windows, and Android.</span></h1>
+          <p class="hero-sub">
+            Track income, daily expenses, categories, and monthly savings in one private workspace backed by Supabase Auth and PostgreSQL Row Level Security.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="/app" class="btn btn-dark">Launch Web App &rarr;</a>
+            <a href="#platforms" class="btn btn-ghost">See platforms</a>
+          </div>
+
+          <div class="hero-checks">
+            <span>&#10003; Multi-currency &amp; CSV export</span>
+            <span>&#10003; Row Level Security isolated</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-tilt>
+          <div class="preview-shell">
+            <div class="preview-top">
+              <div class="preview-brand">
+                <img src="/static/panda-finance-logo.png" alt="" />
+                <span>Panda Labs</span>
+              </div>
+              <span class="preview-badge">Live Sync</span>
+            </div>
+
+            <div class="preview-body">
+              <aside class="preview-side">
+                <span class="side-dot active">Home</span>
+                <span class="side-dot">Ledger</span>
+                <span class="side-dot">Analytics</span>
+                <span class="side-dot">Categories</span>
+              </aside>
+
+              <div class="preview-main">
+                <div class="preview-greet">
+                  <div>
+                    <strong>Monthly Overview</strong>
+                    <p>Synced across browser, MSI &amp; APK</p>
+                  </div>
+                  <span class="delta-pill">+18.4%</span>
+                </div>
+
+                <div class="mini-kpis">
+                  <div class="mini-kpi">
+                    <small>Net Balance</small>
+                    <strong class="mono">&#8377;42,850</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <small>Income</small>
+                    <strong class="mono text-income">&#8377;68,000</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <small>Expenses</small>
+                    <strong class="mono text-expense">&#8377;25,150</strong>
+                  </div>
+                </div>
+
+                <div class="mini-chart-card">
+                  <div class="mini-chart-head">
+                    <span>Cashflow trend</span>
+                    <span class="mono">6M</span>
+                  </div>
+                  <div class="mini-bars">
+                    <div class="bar-col"><span style="--h: 48%"></span></div>
+                    <div class="bar-col"><span style="--h: 66%"></span></div>
+                    <div class="bar-col"><span style="--h: 58%"></span></div>
+                    <div class="bar-col"><span style="--h: 82%"></span></div>
+                    <div class="bar-col"><span style="--h: 74%"></span></div>
+                    <div class="bar-col"><span style="--h: 95%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="grid" aria-label="Platforms">
-      <article class="dl-card">
-        <div>
-          <h3>Web Application</h3>
-          <p>Open your personal ledger directly in any browser with real-time charts, multi-currency display, and CSV export.</p>
+    <!-- TRUST STRIP -->
+    <section class="trust-strip reveal">
+      <div class="container trust-inner">
+        <span>Built with modern personal-cloud stack</span>
+        <div class="trust-items">
+          <span>Supabase Auth</span>
+          <span>PostgreSQL RLS</span>
+          <span>Compose Multiplatform</span>
+          <span>Material 3 Android</span>
+          <span>CSV Export</span>
         </div>
-        <a href="/" class="btn btn-primary">Launch Web App &rarr;</a>
-      </article>
-
-      <article class="dl-card">
-        <div>
-          <h3>Windows Desktop (.msi)</h3>
-          <p>Native desktop experience for Windows with offline-friendly tracking, CSV export to Downloads, and cloud sync (v1.0.5).</p>
-        </div>
-        <a href="https://github.com/panda4596/personal-finance-windows/releases/download/v1.0.5/Panda.Financial.Tracker-1.0.5.msi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Windows</a>
-      </article>
-
-      <article class="dl-card">
-        <div>
-          <h3>Android App (.apk)</h3>
-          <p>Log transactions on the go with native Material 3 UI, dark/light themes, categories, and cloud synchronization (v3.0.8+).</p>
-        </div>
-        <a href="https://github.com/panda4596/personal-finance-tracker/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download for Android</a>
-      </article>
+      </div>
     </section>
 
-    <section class="card" style="margin-top: 28px;">
-      <h2>Built for Privacy &amp; Control</h2>
-      <p>Your financial records are isolated to your authenticated account using PostgreSQL Row Level Security (RLS). You can export your transactions as CSV at any time or permanently delete your account and associated records directly from the app.</p>
+    <!-- 3 PILLARS -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="features-grid">
+          <article class="feature-item reveal">
+            <div class="feature-icon">&#9889;</div>
+            <h3>Log faster</h3>
+            <p>Add income or expenses in seconds with clean categories, search filters, and instant balance updates.</p>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon">&#128274;</div>
+            <h3>Stay private</h3>
+            <p>Your records stay isolated to your authenticated account using PostgreSQL Row Level Security (RLS).</p>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon">&#128200;</div>
+            <h3>Grow with clarity</h3>
+            <p>Spot spending patterns, switch display currencies, export CSV anytime, or delete your account directly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section id="platforms" class="platforms">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Cross-platform</span>
+          <h2>One ledger, every screen you use</h2>
+          <p>Start in your browser or install the native desktop and mobile builds.</p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card featured reveal">
+            <div>
+              <span class="card-kicker">Browser</span>
+              <h3>Web Application</h3>
+              <p>Open your personal ledger directly in any browser with real-time charts, multi-currency display, and CSV export.</p>
+            </div>
+            <a href="/app" class="btn btn-accent">Launch Web App &rarr;</a>
+          </article>
+
+          <article class="platform-card reveal">
+            <div>
+              <span class="card-kicker">Windows &middot; v1.0.6</span>
+              <h3>Windows Desktop (.msi)</h3>
+              <p>Native desktop experience for Windows with offline-friendly tracking, CSV export to Downloads, and cloud sync.</p>
+            </div>
+            <a href="https://github.com/panda4596/personal-finance-windows/releases/download/v1.0.6/Panda.Financial.Tracker-1.0.6.msi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download for Windows</a>
+          </article>
+
+          <article class="platform-card reveal">
+            <div>
+              <span class="card-kicker">Android &middot; v3.0.8+</span>
+              <h3>Android App (.apk)</h3>
+              <p>Log transactions on the go with native Material 3 UI, dark/light themes, categories, and cloud synchronization.</p>
+            </div>
+            <a href="https://github.com/panda4596/personal-finance-tracker/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download for Android</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band reveal">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <h2>Ready to simplify your money?</h2>
+            <p>Export your transactions as CSV at any time or permanently delete your account and records directly from the app.</p>
+            <a href="/app" class="btn btn-light">Open Panda Financial Tracker &rarr;</a>
+          </div>
+          <div class="cta-widget" aria-hidden="true">
+            <div class="widget-row">
+              <span>RLS Protection</span>
+              <strong class="text-income">Active</strong>
+            </div>
+            <div class="widget-row">
+              <span>Export Format</span>
+              <strong>CSV</strong>
+            </div>
+            <div class="widget-row">
+              <span>Account Control</span>
+              <strong>Self-serve</strong>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <span>&copy; 2026 <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer">Saptak Sardar (panda4596)</a>. All rights reserved.</span>
       <div class="footer-links">
-        <a href="/static/privacy-policy.html">Privacy Policy</a>
-        <a href="/static/terms.html">Terms &amp; Conditions</a>
-        <a href="/static/copyright.html">Copyright Policy</a>
-        <a href="https://saptak-dev.vercel.app/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="/copyright">Copyright Policy</a>
+        <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">Contact</a>
       </div>
     </div>
   </footer>
+
+  <script src="/static/landing.js?v=2"></script>
 </body>
 </html>
