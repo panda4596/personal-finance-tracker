@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs — Panda Financial Tracker</title>
+  <link rel="icon" type="image/png" href="/static/panda-finance-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/landing.css?v=3" />
+  <link rel="stylesheet" href="/static/panda-loader.css?v=1" />
+  <style>
+    /* ==========================================================================
+       From Uiverse.io by OnlyCodeChannel - https://uiverse.io/OnlyCodeChannel/ugly-penguin-43
+       MIT License, Copyright (c) OnlyCodeChannel (Amine Saradouni)
+       ========================================================================== */
+    .faq-search-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 26px 0 18px;
+    }
+
+    .faqSearchBox {
+      display: flex;
+      width: 100%;
+      max-width: 440px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #2f3640;
+      border: 1px solid var(--border-strong);
+      border-radius: 50px;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    [data-theme="light"] .faqSearchBox {
+      background: #1e293b;
+    }
+
+    .faqSearchButton {
+      color: white;
+      position: absolute;
+      right: 8px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-2, linear-gradient(90deg, #2AF598 0%, #009EFD 100%));
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    }
+
+    .faqSearchButton:hover {
+      color: #fff;
+      background-color: #1A1A1A;
+      box-shadow: rgba(0, 0, 0, 0.5) 0 10px 20px;
+      transform: translateY(-3px);
+    }
+
+    .faqSearchButton:active {
+      box-shadow: none;
+      transform: translateY(0);
+    }
+
+    .faqSearchInput {
+      width: 100%;
+      border: none;
+      background: none;
+      outline: none;
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 20px 68px 20px 24px;
+    }
+
+    .faqSearchInput::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* ==========================================================================
+       From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/pink-deer-76
+       MIT License, Copyright (c) mobinkakei (Mobeen)
+       ========================================================================== */
+    .faq-loader-wrap {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 0 68px;
+    }
+
+    .faq-loader-wrap.is-active {
+      display: flex;
+    }
+
+    #wifi-loader {
+      --background: #62abff;
+      --front-color: #4f29f0;
+      --back-color: #c3c8de;
+      --text-color: var(--text-secondary);
+      width: 64px;
+      height: 64px;
+      border-radius: 50px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #wifi-loader svg {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #wifi-loader svg circle {
+      position: absolute;
+      fill: none;
+      stroke-width: 6px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: rotate(-100deg);
+      transform-origin: center;
+    }
+
+    #wifi-loader svg circle.back { stroke: var(--back-color); }
+    #wifi-loader svg circle.front { stroke: var(--front-color); }
+
+    #wifi-loader svg.circle-outer { height: 86px; width: 86px; }
+    #wifi-loader svg.circle-outer circle { stroke-dasharray: 62.75 188.25; }
+    #wifi-loader svg.circle-outer circle.back { animation: circle-outer135 1.8s ease infinite 0.3s; }
+    #wifi-loader svg.circle-outer circle.front { animation: circle-outer135 1.8s ease infinite 0.15s; }
+
+    #wifi-loader svg.circle-middle { height: 60px; width: 60px; }
+    #wifi-loader svg.circle-middle circle { stroke-dasharray: 42.5 127.5; }
+    #wifi-loader svg.circle-middle circle.back { animation: circle-middle6123 1.8s ease infinite 0.25s; }
+    #wifi-loader svg.circle-middle circle.front { animation: circle-middle6123 1.8s ease infinite 0.1s; }
+
+    #wifi-loader svg.circle-inner { height: 34px; width: 34px; }
+    #wifi-loader svg.circle-inner circle { stroke-dasharray: 22 66; }
+    #wifi-loader svg.circle-inner circle.back { animation: circle-inner162 1.8s ease infinite 0.2s; }
+    #wifi-loader svg.circle-inner circle.front { animation: circle-inner162 1.8s ease infinite 0.05s; }
+
+    #wifi-loader .text {
+      position: absolute;
+      bottom: -40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-transform: lowercase;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    #wifi-loader .text::before, #wifi-loader .text::after {
+      content: attr(data-text);
+    }
+    #wifi-loader .text::before { color: var(--text-color); }
+    #wifi-loader .text::after {
+      color: var(--front-color);
+      animation: text-animation76 3.6s ease infinite;
+      position: absolute;
+      left: 0;
+    }
+
+    @keyframes circle-outer135 {
+      0% { stroke-dashoffset: 25; }
+      25% { stroke-dashoffset: 0; }
+      65% { stroke-dashoffset: 301; }
+      80% { stroke-dashoffset: 276; }
+      100% { stroke-dashoffset: 276; }
+    }
+    @keyframes circle-middle6123 {
+      0% { stroke-dashoffset: 17; }
+      25% { stroke-dashoffset: 0; }
+      65% { stroke-dashoffset: 204; }
+      80% { stroke-dashoffset: 187; }
+      100% { stroke-dashoffset: 187; }
+    }
+    @keyframes circle-inner162 {
+      0% { stroke-dashoffset: 9; }
+      25% { stroke-dashoffset: 0; }
+      65% { stroke-dashoffset: 106; }
+      80% { stroke-dashoffset: 97; }
+      100% { stroke-dashoffset: 97; }
+    }
+    @keyframes text-animation76 {
+      0% { clip-path: inset(0 100% 0 0); }
+      50% { clip-path: inset(0); }
+      100% { clip-path: inset(0 0 0 100%); }
+    }
+
+    /* FAQ Accordion */
+    .faq-hero {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .faq-meta-count {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .faq-item:hover {
+      border-color: var(--border-strong);
+    }
+    .faq-item[open] {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-chevron {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.22s ease, color 0.2s ease;
+    }
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    .faq-answer {
+      padding: 0 22px 20px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .faq-answer a { color: var(--accent); }
+    .faq-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .faq-empty {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+    .faq-empty.is-visible { display: block; }
+  </style>
+</head>
+<body>
+  <!-- From Uiverse.io by TamaniPhiri - https://uiverse.io/TamaniPhiri/tidy-newt-97
+       MIT License, Copyright (c) TamaniPhiri (Tamani Phiri) -->
+  <div id="pandaGlobalLoader" class="panda-loader-overlay is-visible" role="status" aria-live="polite" aria-label="Loading">
+    <div class="panda-loader">
+      <div class="panda-loader__ring">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="panda-loader__wave" aria-hidden="true">
+          <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"></path>
+        </svg>
+      </div>
+      <div id="pandaLoaderLabel" class="panda-loader__label">Loading Panda Financial Tracker...</div>
+      <div id="pandaLoaderSub" class="panda-loader__sub">Syncing workspace and resources.</div>
+      <button type="button" id="pandaLoaderRetry" class="panda-loader__retry">Retry</button>
+    </div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">
+          <img src="/static/panda-finance-logo.png" alt="Panda Financial Tracker logo" />
+        </span>
+        <span>Panda Financial Tracker</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/app">Web App</a>
+        <a href="/faqs" class="active">FAQs</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/copyright">Copyright</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <span id="themeLabel">Light</span>
+        </button>
+        <a href="/app" class="btn btn-dark btn-sm">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-container">
+      <div class="faq-hero reveal">
+        <span class="pill-tag">Help Center</span>
+        <h1>Frequently Asked <span class="grad-text">Questions</span></h1>
+        <p class="legal-meta">Search anything about accounts, cloud sync, privacy, CSV exports, Web, Windows, and Android apps.</p>
+      </div>
+
+      <!-- Search Box (Uiverse.io by OnlyCodeChannel) -->
+      <div class="faq-search-wrap reveal">
+        <div class="faqSearchBox">
+          <input id="faqSearchInput" class="faqSearchInput" type="text" placeholder="Search FAQs (e.g., CSV, sync, Windows, delete)" aria-label="Search FAQs" />
+          <button id="faqSearchBtn" class="faqSearchButton" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 29 29" fill="none">
+              <g clip-path="url(#clip0_2_17)">
+                <g filter="url(#filter0_d_2_17)">
+                  <path d="M23.7953 23.9182L19.0585 19.1814M19.0585 19.1814C19.8188 18.4211 20.4219 17.5185 20.8333 16.5251C21.2448 15.5318 21.4566 14.4671 21.4566 13.3919C21.4566 12.3167 21.2448 11.252 20.8333 10.2587C20.4219 9.2653 19.8188 8.36271 19.0585 7.60242C18.2982 6.84214 17.3956 6.23905 16.4022 5.82759C15.4089 5.41612 14.3442 5.20435 13.269 5.20435C12.1938 5.20435 11.1291 5.41612 10.1358 5.82759C9.1424 6.23905 8.23981 6.84214 7.47953 7.60242C5.94407 9.13789 5.08145 11.2204 5.08145 13.3919C5.08145 15.5634 5.94407 17.6459 7.47953 19.1814C9.01499 20.7168 11.0975 21.5794 13.269 21.5794C15.4405 21.5794 17.523 20.7168 19.0585 19.1814Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" shape-rendering="crispEdges"></path>
+                </g>
+              </g>
+              <defs>
+                <filter id="filter0_d_2_17" x="-0.418549" y="3.70435" width="29.7139" height="29.7139" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                  <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+                  <feOffset dy="4"></feOffset>
+                  <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+                  <feComposite in2="hardAlpha" operator="out"></feComposite>
+                  <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix>
+                  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_17"></feBlend>
+                  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2_17" result="shape"></feBlend>
+                </filter>
+                <clipPath id="clip0_2_17">
+                  <rect width="28.0702" height="28.0702" fill="white" transform="translate(0.403503 0.526367)"></rect>
+                </clipPath>
+              </defs>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p id="faqCount" class="faq-meta-count">Showing 16 questions</p>
+
+      <!-- Loader (Uiverse.io by mobinkakei) -->
+      <div id="faqLoader" class="faq-loader-wrap" aria-live="polite" aria-label="Searching FAQs">
+        <div id="wifi-loader">
+          <svg class="circle-outer" viewBox="0 0 86 86">
+            <circle class="back" cx="43" cy="43" r="40"></circle>
+            <circle class="front" cx="43" cy="43" r="40"></circle>
+            <circle class="new" cx="43" cy="43" r="40"></circle>
+          </svg>
+          <svg class="circle-middle" viewBox="0 0 60 60">
+            <circle class="back" cx="30" cy="30" r="27"></circle>
+            <circle class="front" cx="30" cy="30" r="27"></circle>
+          </svg>
+          <svg class="circle-inner" viewBox="0 0 34 34">
+            <circle class="back" cx="17" cy="17" r="14"></circle>
+            <circle class="front" cx="17" cy="17" r="14"></circle>
+          </svg>
+          <div class="text" data-text="Searching"></div>
+        </div>
+      </div>
+
+      <!-- FAQ List -->
+      <div id="faqList" class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span><span class="faq-tag">General</span>What is Panda Financial Tracker?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Panda Financial Tracker is a personal finance workspace across Web, Windows (<code>.msi</code> / Microsoft Store), and Android (<code>.apk</code>) built by Panda Labs (Saptak Sardar / <code>panda4596</code>). You can record income and expenses, organize categories, search transactions, view monthly analytics, and export CSV backups.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Sync</span>Do my transactions sync across Web, Windows, and Android?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Yes. All platforms connect to the same Supabase Auth and PostgreSQL backend, so signing in with the same account on Web, Windows, and Android keeps your ledger synchronized automatically whenever you are online.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Privacy</span>How is my financial data kept private?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Your account uses Supabase Auth and PostgreSQL Row Level Security (RLS). Every transaction query is scoped to your authenticated user ID, so no other user can read or modify your records.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Pricing</span>Is Panda Financial Tracker free to use?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Yes. The Web App, Windows desktop app, and Android APK are free for personal bookkeeping.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Currency</span>Can I change my currency or language?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Yes. Open the sidebar or Account &amp; Profile modal in the <a href="/app">Web App</a> (or Profile settings on Windows/Android) to switch your language (English, Bengali, Hindi) and preferred display currency (INR, USD, EUR, GBP, BDT).</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Search</span>How do I search or filter past transactions?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">In the <strong>Transactions</strong> view, use the search bar (or press <code>/</code> on desktop) to filter by note or category. You can also filter by type (Income / Expense), category, and date range.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Export</span>How do I export my transactions to CSV?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Go to the <strong>Transactions</strong> view and click the <strong>CSV</strong> button in the toolbar. On Windows desktop, exported CSV files are saved directly to your Downloads folder.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Windows</span>How do I install or update the Windows desktop app?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Download the latest <code>.msi</code> installer from the <a href="/#platforms">Home page</a> (currently <code>v1.0.6</code>) or install via the Microsoft Store. Updating keeps your cloud-synced transactions intact. The desktop app also checks for updates in the background and handles safe downloads before relaunching.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Windows</span>Does Windows support dark and light themes?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Yes. Both the Windows desktop app and the Web App support switching between Dark and Light themes, and your preference is saved locally on your device.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Android</span>Where do I get the latest Android APK?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Download the latest Android release (currently <code>v3.0.15</code> or newer) directly from <a href="https://github.com/panda4596/personal-finance-tracker/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Enable &ldquo;Install unknown apps&rdquo; only if prompted by Android.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Android</span>Will updating the Android app erase my saved transactions?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">No. Your transactions are safely stored in your Supabase cloud account. Simply sign in with the same account on the updated app to restore your entire ledger.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Categories</span>What categories are included, and can I customize them?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Default expense categories include <strong>Food, Education, Transport, Shopping, Entertainment, and Other</strong>. Default income categories include <strong>Salary, Freelance, Investment, Business, Gift, and Other</strong>. On supported app builds, you can also manage custom categories in Settings.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Account</span>What if I forgot my password?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">On the <a href="/app">Web App</a> sign-in screen, click <strong>Forgot password?</strong>, enter your account email, and Supabase Auth will send you a secure recovery link.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Account</span>How do I edit my profile or savings goal?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Click your profile chip at the bottom of the sidebar in the <a href="/app">Web App</a> to open <strong>Account &amp; Personal Details</strong>. From there, you can update your name, country, currency, language, city, monthly savings goal, and custom personal notes.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Account</span>How do I delete my account and data permanently?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">You can permanently delete your account and associated records using the <strong>Delete Account</strong> option in your Profile settings, or submit a request via the contact page at <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">saptak-dev.vercel.app/contacts</a>.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Support</span>How can I contact the developer or report a bug?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">Visit <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">saptak-dev.vercel.app/contacts</a> to reach the developer, request support, or report a bug.</div>
+        </details>
+      </div>
+
+      <div id="faqEmpty" class="faq-empty">
+        <p><strong>No matching FAQs found.</strong></p>
+        <p style="margin-top: 6px;">Try a different keyword like <code>sync</code>, <code>CSV</code>, <code>Windows</code>, <code>Android</code>, or <code>password</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer">Saptak Sardar (panda4596)</a>. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="/copyright">Copyright Policy</a>
+        <a href="https://saptak-dev.vercel.app/contacts" target="_blank" rel="noopener noreferrer">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/panda-loader.js?v=1"></script>
+  <script src="/static/landing.js?v=3"></script>
+  <script>
+    (() => {
+      const input = document.getElementById("faqSearchInput");
+      const btn = document.getElementById("faqSearchBtn");
+      const loader = document.getElementById("faqLoader");
+      const list = document.getElementById("faqList");
+      const empty = document.getElementById("faqEmpty");
+      const countEl = document.getElementById("faqCount");
+      const items = Array.from(list.querySelectorAll(".faq-item"));
+
+      let timer = null;
+
+      function filterFaqs(rawQuery) {
+        const q = (rawQuery || "").trim().toLowerCase();
+        let visible = 0;
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const match = !q || text.includes(q);
+          item.style.display = match ? "" : "none";
+          if (match) {
+            visible++;
+            if (q) item.open = true;
+          }
+        });
+
+        countEl.textContent = q
+          ? `Found ${visible} matching question${visible === 1 ? "" : "s"}`
+          : `Showing ${items.length} questions`;
+
+        empty.classList.toggle("is-visible", visible === 0);
+      }
+
+      function runSearch() {
+        clearTimeout(timer);
+        loader.classList.add("is-active");
+        list.style.display = "none";
+        empty.classList.remove("is-visible");
+
+        timer = setTimeout(() => {
+          loader.classList.remove("is-active");
+          list.style.display = "";
+          filterFaqs(input.value);
+        }, 420);
+      }
+
+      input.addEventListener("input", runSearch);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runSearch();
+        }
+      });
+      btn.addEventListener("click", runSearch);
+    })();
+  </script>
+</body>
+</html>

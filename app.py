@@ -1,7 +1,8 @@
 import os
+import time
 from datetime import datetime, timezone
 from functools import wraps
-from flask import Flask, jsonify, make_response, redirect, request, send_from_directory
+from flask import Flask, g, jsonify, make_response, redirect, request, send_from_directory
 from dotenv import load_dotenv
 from supabase import create_client, Client, ClientOptions
 from werkzeug.exceptions import HTTPException
@@ -11,6 +12,21 @@ load_dotenv()
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0 if os.environ.get("FLASK_DEBUG") == "1" else 3600
+
+
+@app.before_request
+def _start_request_timer():
+    g._req_start = time.perf_counter()
+
+
+@app.after_request
+def _attach_timing_headers(response):
+    start = getattr(g, "_req_start", None)
+    if start is not None:
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        response.headers["X-Response-Time-Ms"] = f"{elapsed_ms:.1f}"
+    return response
+
 
 # -----------------------------------------------------------------------------
 # Configuration & Supabase Initialization
@@ -162,10 +178,30 @@ def copyright_page():
     return _send_html("copyright.html")
 
 
+@app.route("/faqs")
+@app.route("/faq")
+def faqs_page():
+    """Serves the public FAQs page."""
+    return _send_html("faqs.html")
+
+
 @app.route("/health", methods=["GET"])
 def health_check():
     """Lightweight health probe for hosting & uptime monitors."""
     return jsonify({"status": "ok"}), 200
+
+
+@app.route("/api/ready", methods=["GET"])
+def api_ready():
+    """Real backend & Supabase configuration check for loader telemetry."""
+    started = time.perf_counter()
+    configured = bool(SUPABASE_URL and SUPABASE_KEY and supabase_base is not None)
+    latency_ms = round((time.perf_counter() - started) * 1000.0, 2)
+    return jsonify({
+        "ok": configured,
+        "supabase_configured": configured,
+        "latency_ms": latency_ms,
+    }), (200 if configured else 503)
 
 
 @app.route("/api/config", methods=["GET"])

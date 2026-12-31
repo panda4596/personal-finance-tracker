@@ -8,9 +8,53 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/landing.css?v=2" />
+  <link rel="stylesheet" href="/static/landing.css?v=3" />
+  <link rel="stylesheet" href="/static/panda-loader.css?v=1" />
+  <style>
+    .btn-store {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    }
+    .btn-store:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.2);
+    }
+    .store-grid-mark {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 6px);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .store-grid-mark i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+    }
+    .store-grid-mark i:nth-child(1) { background: #f25022; }
+    .store-grid-mark i:nth-child(2) { background: #7fba00; }
+    .store-grid-mark i:nth-child(3) { background: #00a4ef; }
+    .store-grid-mark i:nth-child(4) { background: #ffb900; }
+  </style>
 </head>
 <body>
+  <!-- From Uiverse.io by TamaniPhiri - https://uiverse.io/TamaniPhiri/tidy-newt-97
+       MIT License, Copyright (c) TamaniPhiri (Tamani Phiri) -->
+  <div id="pandaGlobalLoader" class="panda-loader-overlay is-visible" role="status" aria-live="polite" aria-label="Loading">
+    <div class="panda-loader">
+      <div class="panda-loader__ring">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="panda-loader__wave" aria-hidden="true">
+          <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"></path>
+        </svg>
+      </div>
+      <div id="pandaLoaderLabel" class="panda-loader__label">Loading Panda Financial Tracker...</div>
+      <div id="pandaLoaderSub" class="panda-loader__sub">Syncing workspace and resources.</div>
+      <button type="button" id="pandaLoaderRetry" class="panda-loader__retry">Retry</button>
+    </div>
+  </div>
+
   <div class="ambient-bg" aria-hidden="true">
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
@@ -30,6 +74,8 @@
         <a href="/" class="active">Home</a>
         <a href="/app">Web App</a>
         <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="/faqs">FAQs</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/terms">Terms</a>
       </nav>
@@ -56,7 +102,7 @@
 
           <div class="hero-cta-row">
             <a href="/app" class="btn btn-dark">Launch Web App &rarr;</a>
-            <a href="#platforms" class="btn btn-ghost">See platforms</a>
+            <a href="#showcase" class="btn btn-ghost">See showcase</a>
           </div>
 
           <div class="hero-checks">
@@ -87,7 +133,7 @@
                 <div class="preview-greet">
                   <div>
                     <strong>Monthly Overview</strong>
-                    <p>Synced across browser, MSI &amp; APK</p>
+                    <p>Synced across browser, Store &amp; APK</p>
                   </div>
                   <span class="delta-pill">+18.4%</span>
                 </div>
@@ -167,6 +213,99 @@
       </div>
     </section>
 
+    <!-- SHOWCASE -->
+    <section id="showcase" class="platforms">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Showcase</span>
+          <h2>Inside Panda Financial Tracker</h2>
+          <p>Clean dashboards, smart categories, live search, market news, and monthly analytics.</p>
+        </div>
+
+        <div class="panda-showcase-grid">
+          <!-- From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/calm-firefox-51
+               MIT License, Copyright (c) Javierrocadev (Javier Roca) -->
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/dashboard-banner.png" alt="Dashboard overview showing balance, income, expenses, and recent transactions" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Dashboard Overview</p>
+              <p class="panda-shot-desc">Track total balance, monthly cashflow, top spending category, and recent activity in one view.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/dashboard-banner.png" data-title="Dashboard Overview">See more</button>
+          </article>
+
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/app-banner.png" alt="New entry screen for recording income or expense with category chips and payment mode" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Quick Entry</p>
+              <p class="panda-shot-desc">Log income or expenses fast with category cards, date picker, and optional payment tags.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/app-banner.png" data-title="Quick Entry">See more</button>
+          </article>
+
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/categories-dashboard.png" alt="Categories manager with built-in expense and income lists, trash, and archive tabs" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Smart Categories</p>
+              <p class="panda-shot-desc">Organize built-in and custom categories with monthly totals, trash recovery, and archive controls.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/categories-dashboard.png" data-title="Smart Categories">See more</button>
+          </article>
+
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/analytics-dashboard.png" alt="Analytics view with monthly income vs expense chart, donut breakdown, and savings rate" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Analytics &amp; Insights</p>
+              <p class="panda-shot-desc">Compare monthly inflow vs outflow, savings rate, and ranked category allocation.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/analytics-dashboard.png" data-title="Analytics & Insights">See more</button>
+          </article>
+
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/search-showcase.png" alt="Global search screen filtering news, categories, and settings" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Instant Search</p>
+              <p class="panda-shot-desc">Find categories, settings, articles, and workspace sections with grouped filter pills.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/search-showcase.png" data-title="Instant Search">See more</button>
+          </article>
+
+          <article class="panda-shot-card reveal">
+            <div class="panda-shot-media">
+              <div class="panda-shot-skeleton" aria-hidden="true"></div>
+              <button type="button" class="panda-shot-retry">Retry</button>
+              <img src="/static/showcase/news-dashboard.png" alt="Market news feed with region and topic filters" loading="lazy" />
+            </div>
+            <div class="panda-shot-copy">
+              <p class="panda-shot-title">Market News</p>
+              <p class="panda-shot-desc">Stay updated with economy, markets, central banks, and tech headlines by region.</p>
+            </div>
+            <button type="button" class="panda-shot-btn" data-full="/static/showcase/news-dashboard.png" data-title="Market News">See more</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- PLATFORMS -->
     <section id="platforms" class="platforms">
       <div class="container">
@@ -188,16 +327,19 @@
 
           <article class="platform-card reveal">
             <div>
-              <span class="card-kicker">Windows &middot; v1.0.6</span>
-              <h3>Windows Desktop (.msi)</h3>
+              <span class="card-kicker">Microsoft Store &middot; Windows</span>
+              <h3>Windows Desktop</h3>
               <p>Native desktop experience for Windows with offline-friendly tracking, CSV export to Downloads, and cloud sync.</p>
             </div>
-            <a href="https://github.com/panda4596/personal-finance-windows/releases/download/v1.0.6/Panda.Financial.Tracker-1.0.6.msi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download for Windows</a>
+            <a href="https://apps.microsoft.com/detail/9NXVB68SR8PF?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+              <span class="store-grid-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span>Download for Windows</span>
+            </a>
           </article>
 
           <article class="platform-card reveal">
             <div>
-              <span class="card-kicker">Android &middot; v3.0.8+</span>
+              <span class="card-kicker">Android &middot; v3.0.15+</span>
               <h3>Android App (.apk)</h3>
               <p>Log transactions on the go with native Material 3 UI, dark/light themes, categories, and cloud synchronization.</p>
             </div>
@@ -239,6 +381,7 @@
     <div class="container footer-inner">
       <span>&copy; 2026 <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer">Saptak Sardar (panda4596)</a>. All rights reserved.</span>
       <div class="footer-links">
+        <a href="/faqs">FAQs</a>
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/terms">Terms &amp; Conditions</a>
         <a href="/copyright">Copyright Policy</a>
@@ -247,6 +390,126 @@
     </div>
   </footer>
 
-  <script src="/static/landing.js?v=2"></script>
+  <!-- Lightbox Modal -->
+  <div id="pandaLightbox" class="panda-lightbox" aria-hidden="true">
+    <div class="panda-lightbox__box">
+      <div class="panda-lightbox__head">
+        <strong id="pandaLightboxTitle">Preview</strong>
+        <button type="button" id="pandaLightboxClose" class="panda-lightbox__close" aria-label="Close preview">&times;</button>
+      </div>
+      <img id="pandaLightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="/static/panda-loader.js?v=1"></script>
+  <script src="/static/landing.js?v=3"></script>
+  <script>
+    (() => {
+      const MIN_SKELETON_MS = 2000;
+      const box = document.getElementById("pandaLightbox");
+      const img = document.getElementById("pandaLightboxImg");
+      const title = document.getElementById("pandaLightboxTitle");
+      const closeBtn = document.getElementById("pandaLightboxClose");
+
+      if (box && img && closeBtn) {
+        const openBox = (src, label) => {
+          img.src = src;
+          img.alt = label || "Showcase preview";
+          if (title) title.textContent = label || "Showcase preview";
+          box.classList.add("is-open");
+          box.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        };
+        const closeBox = () => {
+          box.classList.remove("is-open");
+          box.setAttribute("aria-hidden", "true");
+          img.src = "";
+          document.body.style.overflow = "";
+        };
+        document.querySelectorAll(".panda-shot-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openBox(btn.dataset.full, btn.dataset.title));
+        });
+        closeBtn.addEventListener("click", closeBox);
+        box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBox(); });
+      }
+
+      const containers = document.querySelectorAll(".panda-shot-media");
+      containers.forEach((wrap) => {
+        const shotImg = wrap.querySelector("img");
+        const retry = wrap.querySelector(".panda-shot-retry");
+        if (!shotImg) return;
+
+        let startedAt = Date.now();
+        let revealTimer = null;
+
+        const clearReveal = () => {
+          if (revealTimer) {
+            clearTimeout(revealTimer);
+            revealTimer = null;
+          }
+        };
+
+        const markError = () => {
+          clearReveal();
+          wrap.classList.remove("is-loaded");
+          wrap.classList.add("is-error");
+        };
+
+        const markLoaded = () => {
+          if (!navigator.onLine && shotImg.naturalWidth === 0) {
+            markError();
+            return;
+          }
+          clearReveal();
+          const elapsed = Date.now() - startedAt;
+          const remaining = Math.max(0, MIN_SKELETON_MS - elapsed);
+          revealTimer = setTimeout(() => {
+            wrap.classList.remove("is-error");
+            wrap.classList.add("is-loaded");
+          }, remaining);
+        };
+
+        const attachImageHandlers = () => {
+          startedAt = Date.now();
+          if (shotImg.complete && shotImg.naturalWidth > 0 && navigator.onLine) {
+            markLoaded();
+          } else if (!navigator.onLine && shotImg.naturalWidth === 0) {
+            markError();
+          } else {
+            shotImg.addEventListener("load", markLoaded, { once: true });
+            shotImg.addEventListener("error", markError, { once: true });
+          }
+        };
+
+        attachImageHandlers();
+
+        retry?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          clearReveal();
+          wrap.classList.remove("is-error", "is-loaded");
+          const baseSrc = (shotImg.getAttribute("src") || "").split("?")[0];
+          startedAt = Date.now();
+          shotImg.src = `${baseSrc}?retry=${Date.now()}`;
+          shotImg.addEventListener("load", markLoaded, { once: true });
+          shotImg.addEventListener("error", markError, { once: true });
+        });
+      });
+
+      window.addEventListener("offline", () => {
+        document.querySelectorAll(".panda-shot-media").forEach((wrap) => {
+          const shotImg = wrap.querySelector("img");
+          if (!shotImg || shotImg.naturalWidth === 0) {
+            wrap.classList.remove("is-loaded");
+            wrap.classList.add("is-error");
+          }
+        });
+      });
+
+      window.addEventListener("online", () => {
+        document.querySelectorAll(".panda-shot-media.is-error .panda-shot-retry").forEach((btn) => btn.click());
+      });
+    })();
+  </script>
 </body>
 </html>

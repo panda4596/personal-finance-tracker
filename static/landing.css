@@ -29,7 +29,7 @@
 }
 
 [data-theme="light"] {
-  /* Matches your Style.css light theme + biuse soft lavender/mint gradient */
+  /* Matches your Style.css light theme + soft lavender/mint gradient */
   --bg-canvas: #f6f7fb;
   --bg-surface: #ffffff;
   --bg-elevated: #f3f4f8;
@@ -458,6 +458,203 @@ body {
 .feature-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
 .feature-item p { color: var(--text-secondary); font-size: 0.92rem; }
 
+/* Showcase Cards (From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/calm-firefox-51) */
+.panda-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.panda-shot-card {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease, transform 0.25s ease;
+}
+.panda-shot-card:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 24px 48px rgba(56, 189, 248, 0.16);
+  transform: translateY(-3px);
+}
+.panda-shot-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.panda-shot-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.panda-shot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.panda-shot-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+.panda-shot-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.panda-shot-btn {
+  background: #0369a1;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 9px 22px;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.panda-shot-btn:hover {
+  background: #0ea5e9;
+  transform: translateY(-1px);
+}
+.panda-shot-btn:active {
+  transform: translateY(0);
+}
+
+/* Clean YouTube-style thumbnail skeleton (no text, no sidebar/KPI boxes) */
+.panda-shot-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.panda-shot-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  animation: pandaThumbShimmer 1.35s ease-in-out infinite;
+}
+
+[data-theme="light"] .panda-shot-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+}
+
+.panda-shot-media.is-loaded .panda-shot-skeleton {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panda-shot-media.is-error .panda-shot-skeleton::after {
+  animation: none;
+}
+
+.panda-shot-retry {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+}
+
+.panda-shot-media.is-error .panda-shot-retry {
+  display: inline-flex;
+}
+
+@keyframes pandaThumbShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Showcase Lightbox */
+.panda-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(8px);
+}
+.panda-lightbox.is-open {
+  display: flex;
+}
+.panda-lightbox__box {
+  width: min(980px, 100%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+.panda-lightbox__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.96rem;
+}
+.panda-lightbox__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.panda-lightbox__box img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
 /* Platforms */
 .section-head {
   text-align: center;
@@ -579,6 +776,7 @@ body {
   .features-grid,
   .platform-grid,
   .cta-box { grid-template-columns: 1fr; }
+  .panda-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { padding-top: 40px; }
 }
 @media (max-width: 720px) {
@@ -587,6 +785,16 @@ body {
   .preview-side { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid var(--border); }
   .cta-box { padding: 24px; }
 }
+@media (max-width: 640px) {
+  .panda-showcase-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panda-shot-skeleton::after {
+    animation: none;
+  }
+}
+
 /* Legal Pages */
 .legal-main { position: relative; z-index: 1; padding: 48px 0 36px; }
 .legal-container { max-width: 860px; }

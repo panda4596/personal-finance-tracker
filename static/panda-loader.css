@@ -1,0 +1,118 @@
+/* From Uiverse.io by TamaniPhiri - https://uiverse.io/TamaniPhiri/tidy-newt-97
+   MIT License, Copyright (c) TamaniPhiri (Tamani Phiri) */
+
+.panda-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg-canvas, #09090b) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.panda-loader-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.panda-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.panda-loader__ring {
+  width: 112px;
+  height: 112px;
+  border: 8px solid rgba(148, 163, 184, 0.28);
+  border-top-color: #60a5fa;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  font-size: 36px;
+  animation: pandaLoaderSpin 1s linear infinite;
+}
+
+[data-theme="light"] .panda-loader__ring {
+  border-color: rgba(100, 116, 139, 0.22);
+  border-top-color: #4f46e5;
+  color: #4f46e5;
+}
+
+.panda-loader__wave {
+  width: 1em;
+  height: 1em;
+  animation: pandaLoaderPing 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.panda-loader__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary, #f4f4f5);
+  text-align: center;
+}
+
+.panda-loader__sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #a1a1aa);
+  text-align: center;
+  max-width: 340px;
+}
+
+.panda-loader__retry {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, #32323a);
+  background: var(--bg-surface, #111114);
+  color: var(--text-primary, #f4f4f5);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+}
+
+.panda-loader-overlay.is-offline .panda-loader__retry {
+  display: inline-flex;
+}
+
+@keyframes pandaLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pandaLoaderPing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.95;
+  }
+  75%, 100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panda-loader__ring,
+  .panda-loader__wave {
+    animation: none;
+  }
+}

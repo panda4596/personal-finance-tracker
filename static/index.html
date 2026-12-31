@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/panda-loader.css?v=1">
   <script>
     (function () {
       try {
@@ -23,6 +24,21 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
+  <!-- From Uiverse.io by TamaniPhiri - https://uiverse.io/TamaniPhiri/tidy-newt-97
+       MIT License, Copyright (c) TamaniPhiri (Tamani Phiri) -->
+  <div id="pandaGlobalLoader" class="panda-loader-overlay is-visible" role="status" aria-live="polite" aria-label="Loading">
+    <div class="panda-loader">
+      <div class="panda-loader__ring">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="panda-loader__wave" aria-hidden="true">
+          <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"></path>
+        </svg>
+      </div>
+      <div id="pandaLoaderLabel" class="panda-loader__label">Loading Panda Financial Tracker...</div>
+      <div id="pandaLoaderSub" class="panda-loader__sub">Syncing workspace and resources.</div>
+      <button type="button" id="pandaLoaderRetry" class="panda-loader__retry">Retry</button>
+    </div>
+  </div>
+
   <div id="top"></div>
 
   <!-- Toast Stack -->
@@ -142,9 +158,11 @@
         <footer class="site-footer auth-footer-inline" style="flex-wrap: wrap;">
           <a href="/" class="portfolio-footer__brand-link">Home</a>
           <span class="sep">&middot;</span>
-          <a href="/static/privacy-policy.html" class="portfolio-footer__brand-link">Privacy</a>
+          <a href="/faqs" class="portfolio-footer__brand-link">FAQs</a>
           <span class="sep">&middot;</span>
-          <a href="/static/terms.html" class="portfolio-footer__brand-link">Terms</a>
+          <a href="/privacy-policy" class="portfolio-footer__brand-link">Privacy</a>
+          <span class="sep">&middot;</span>
+          <a href="/terms" class="portfolio-footer__brand-link">Terms</a>
           <span class="sep">&middot;</span>
           <a href="https://saptak-dev.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-footer__brand-link">panda4596</a>
         </footer>
@@ -209,6 +227,15 @@
           </svg>
           <span data-i18n="navAnalytics">Analytics</span>
         </button>
+
+        <a href="/faqs" class="nav-item" style="text-decoration: none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+          <span>FAQs</span>
+        </a>
 
         <div class="sidebar-locale-box">
           <label for="dashLangSelect" class="locale-mini-label" data-i18n="languageLabel">Language</label>
@@ -592,11 +619,13 @@
                   Portfolio
                 </a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <a href="/static/privacy-policy.html" class="portfolio-footer__link">Privacy Policy</a>
+                <a href="/faqs" class="portfolio-footer__link">FAQs</a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <a href="/static/terms.html" class="portfolio-footer__link">Terms &amp; Conditions</a>
+                <a href="/privacy-policy" class="portfolio-footer__link">Privacy Policy</a>
                 <span class="portfolio-footer__divider" aria-hidden="true">|</span>
-                <a href="/static/copyright.html" class="portfolio-footer__link">Copyright Policy</a>
+                <a href="/terms" class="portfolio-footer__link">Terms &amp; Conditions</a>
+                <span class="portfolio-footer__divider" aria-hidden="true">|</span>
+                <a href="/copyright" class="portfolio-footer__link">Copyright Policy</a>
               </nav>
 
               <a href="#top" class="portfolio-footer__top" id="backToTopLink">
@@ -804,6 +833,7 @@
     </div>
   </div>
 
+  <script src="/static/panda-loader.js?v=1"></script>
   <script src="/static/charts.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/android-release.js"></script>
