@@ -10,6 +10,8 @@ from werkzeug.exceptions import HTTPException
 # Load environment variables from .env file (if present)
 load_dotenv()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0 if os.environ.get("FLASK_DEBUG") == "1" else 3600
 
@@ -139,6 +141,24 @@ def _send_html(filename: str, status_code: int = 200):
 # -----------------------------------------------------------------------------
 # Static & Public Routes
 # -----------------------------------------------------------------------------
+@app.route("/<filename>")
+def google_verification_file(filename):
+    """Serves root Google Search Console HTML verification files."""
+    if (
+        filename.startswith("google")
+        and filename.endswith(".html")
+        and "/" not in filename
+        and "\\" not in filename
+    ):
+        root_file = os.path.join(BASE_DIR, filename)
+        if os.path.isfile(root_file):
+            response = make_response(send_from_directory(BASE_DIR, filename), 200)
+            response.headers["Content-Type"] = "text/html; charset=utf-8"
+            response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+            return response
+    return handle_not_found(404)
+
+
 @app.route("/")
 @app.route("/landing")
 @app.route("/home")
